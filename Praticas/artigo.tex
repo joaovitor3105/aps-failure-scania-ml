@@ -297,38 +297,38 @@ A Figura~\ref{fig:fluxograma} sintetiza as cinco etapas encadeadas da esteira ex
 \node[box=blue] (d1) {
     \textbf{\color{blue!80!black}1. Base de Dados (Scania APS Failure)}\\[1pt]
     \footnotesize
-    • 76.000 Instâncias (60k Treino / 16k Teste) e 170 Atributos\\
-    • Desbalanceamento Severo: 1,67\% Positivos (Treino) / 2,34\% (Teste)
+    \textbullet\ 76.000 Instâncias (60k Treino / 16k Teste) e 170 Atributos\\
+    \textbullet\ Desbalanceamento Severo: 1,67\% Positivos (Treino) / 2,34\% (Teste)
 };
 
 \node[box=orange, below=of d1] (d2) {
     \textbf{\color{orange!90!black}2. Estabilidade no Tratamento de Ausentes (E1--E5)}\\[1pt]
     \footnotesize
-    • Cortes de Nulos ($>50\%$ vs. 170 Atributos) sem Vazamento\\
-    • Imputação: Mediana, Média, Zero e Indicadores Binários (MNAR)\\
-    • Padronização Z-score (\texttt{StandardScaler}) para LR Ajustada por Dobra
+    \textbullet\ Cortes de Nulos ($>50\%$ vs. 170 Atributos) sem Vazamento\\
+    \textbullet\ Imputação: Mediana, Média, Zero e Indicadores Binários (MNAR)\\
+    \textbullet\ Padronização Z-score (\texttt{StandardScaler}) para LR Ajustada por Dobra
 };
 
 \node[box=green!70!black, below=of d2] (d3) {
     \textbf{\color{green!60!black}3. Modelagem e Validação Cruzada ($k=5$)}\\[1pt]
     \footnotesize
-    • Regressão Logística Ponderada (\textit{Baseline} Linear Interpretável)\\
-    • \textit{Random Forest} Ponderada (Comitê Não Linear de Árvores)
+    \textbullet\ Regressão Logística Ponderada (\textit{Baseline} Linear Interpretável)\\
+    \textbullet\ \textit{Random Forest} Ponderada (Comitê Não Linear de Árvores)
 };
 
 \node[box=purple, below=of d3] (d4) {
     \textbf{\color{purple!80!black}4. Calibração de Probabilidades e Limiar ($\theta$)}\\[1pt]
     \footnotesize
-    • Pós-processamento: \textit{Platt Scaling} (Sigmoidal) e Regressão Isotônica\\
-    • Avaliação via Brier Score, Curvas de Confiabilidade e Limiar de Bayes $\theta^*$\\
-    • Otimização Empírica do Limiar $\theta_{OOF}$ nas Predições \textit{Out-of-Fold}
+    \textbullet\ Pós-processamento: \textit{Platt Scaling} (Sigmoidal) e Regressão Isotônica\\
+    \textbullet\ Avaliação via Brier Score, Curvas de Confiabilidade e Limiar de Bayes $\theta^*$\\
+    \textbullet\ Otimização Empírica do Limiar $\theta_{OOF}$ nas Predições \textit{Out-of-Fold}
 };
 
 \node[box=red, below=of d4] (d5) {
     \textbf{\color{red!80!black}5. Avaliação Sensível ao Custo e Sensibilidade ($\rho$)}\\[1pt]
     \footnotesize
-    • Custo Nominal Scania ($c_{FP}=\$10, c_{FN}=\$500$) no Teste Cego\\
-    • Sensibilidade à Razão de Custos $\rho = c_{FN}/c_{FP} \in \{10, 25, 50, 100, 200\}$
+    \textbullet\ Custo Nominal Scania ($c_{FP}=\$10, c_{FN}=\$500$) no Teste Cego\\
+    \textbullet\ Sensibilidade à Razão de Custos $\rho = c_{FN}/c_{FP} \in \{10, 25, 50, 100, 200\}$
 };
 
 \draw[arrow] (d1) -- (d2);
